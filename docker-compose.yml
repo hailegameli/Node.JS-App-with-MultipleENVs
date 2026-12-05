@@ -108,3 +108,14 @@ docker exec -it mysql-db mysql -u root -p  --->>mysql-db is the name of the mysq
 
 
 
+
+
+
+
+
+
+
+
+
+
+
