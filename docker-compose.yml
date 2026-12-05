@@ -13,8 +13,11 @@ multi-app-project/           ---->> Here is a -p directory created first
     └── app.py
 
 
-echo -n "haile-key" | base64 
+echo -n "haile-key" | base64  ----->> Encode
 Ouput: aGFpbGUta2V5 ----->>> Put these in the environment varibale for DB_PASSWORD: aGFpbGUta2V5
+
+echo -n "aGFpbGUta2V5" | base64 --decode
+Output : haile-key
 
 nano docker-compose.yml
 services:
