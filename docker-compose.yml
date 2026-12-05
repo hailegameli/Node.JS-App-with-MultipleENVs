@@ -1,4 +1,22 @@
+multi-app-project/           ---->> Here is a -p directory created first
+│
+├── docker-compose.yml   ---->> Put NODEJS AND PYTHON app in Docker-Compose Yaml depnending on Mysql
+│
+├── app/
+│   ├── Dockerfile
+│   ├── package.json      ----..> here is a directory for NODEJS app
+│   └── server.js
+│
+└── app2/
+    ├── Dockerfile
+    ├── requirements.txt     ------>>> here is another file for PYTHON app
+    └── app.py
 
+
+echo -n "haile-key" | base64 
+Ouput: aGFpbGUta2V5 ----->>> Put these in the environment varibale for DB_PASSWORD: aGFpbGUta2V5
+
+nano docker-compose.yml
 services:
 
   node-app:
@@ -70,10 +88,23 @@ services:
 
 volumes:
   mysql_data:
-    name: company_mysql_data
+    name: company_mysql_data  # Custom named volume created
 
 networks:
   company-network:
-    name: company-network
+    name: company-network   # Custom bridge network created
     driver: bridge
+
+
+
+docker compose config -q     ---->> validae your docker-compse file 
+docker compose build      ---->> build tha applications 
+docker compose up -d   ---- >> starts all services
+docker compose ps      ------> Check services 
+
+docker volume ls 
+docker network ls 
+docker exec -it mysql-db mysql -u root -p  --->>mysql-db is the name of the mysql container which will be running 
+
+
 
