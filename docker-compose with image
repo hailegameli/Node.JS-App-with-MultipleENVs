@@ -1,6 +1,7 @@
 services:
+
   node-app:
-    image: gameliafrica7/node:latest
+    image: node-app:latest
     container_name: node-app
     restart: unless-stopped
     ports:
@@ -11,8 +12,8 @@ services:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_NAME: companydb
-      DB_USER: appuser
-      DB_PASSWORD: aGFpbGUta2V5
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
 
     depends_on:
       mysql:
@@ -21,7 +22,7 @@ services:
       - company-network
 
   python-app:
-    image: gameliafrica7/python:latest
+    image: py:latest
     container_name: python-app
     restart: unless-stopped
     ports:
@@ -31,8 +32,8 @@ services:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_NAME: companydb
-      DB_USER: appuser
-      DB_PASSWORD: aGFpbGUta2V5
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
 
     depends_on:
       mysql:
@@ -45,10 +46,10 @@ services:
     container_name: mysql-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: aGFpbGUta2V5
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: companydb
-      MYSQL_USER: appuser
-      MYSQL_PASSWORD: aGFpbGUta2V5
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
@@ -70,4 +71,3 @@ networks:
   company-network:
     name: company-network   # Custom bridge network created
     driver: bridge
-
