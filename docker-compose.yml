@@ -23,9 +23,9 @@ nano docker-compose.yml
 services:
 
   node-app:
-    build:
+    build:      # image: Replace with image if docker image isalresy built
       context: ./app
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile  # REplace build: with image: if image is already built and Remove context: dockerfile:
     container_name: node-app
     restart: unless-stopped
     ports:
