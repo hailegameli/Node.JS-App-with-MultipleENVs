@@ -1,1 +1,73 @@
+services:
+  node-app:
+    image: gameliafrica7/node:latest
+    container_name: node-app
+    restart: unless-stopped
+    ports:
+      - "2000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: companydb
+      DB_USER: appuser
+      DB_PASSWORD: aGFpbGUta2V5
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - company-network
+
+  python-app:
+    image: gameliafrica7/python:latest
+    container_name: python-app
+    restart: unless-stopped
+    ports:
+      - "4000:5000"
+    environment:
+      FLASK_ENV: production
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: companydb
+      DB_USER: appuser
+      DB_PASSWORD: aGFpbGUta2V5
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - company-network
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: aGFpbGUta2V5
+      MYSQL_DATABASE: companydb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: aGFpbGUta2V5
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - company-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_data:
+    name: company_mysql_data  # Custom named volume created
+
+networks:
+  company-network:
+    name: company-network   # Custom bridge network created
+    driver: bridge
 
